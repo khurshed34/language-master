@@ -3,536 +3,775 @@
 <html lang="tg">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#11152e">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101b3c">
 <title>Language Master PRO</title>
+
 <style>
 *{box-sizing:border-box}
-:root{--bg:#101329;--panel:#1b2040;--panel2:#252c50;--blue:#718cff;--purple:#a17bff;--cyan:#51dfd1;--text:#f7f7ff;--muted:#aeb6d5}
-body{margin:0;background:radial-gradient(circle at 90% 0%,#34316a,transparent 35%),var(--bg);color:var(--text);font-family:system-ui,Arial,sans-serif}
-button,input,select{font:inherit}
-button{cursor:pointer}
-.wrap{max-width:1100px;margin:auto;padding:18px}
-header{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:22px}
-.logo{font-size:23px;font-weight:900}.logo span{color:var(--cyan)}
-.points{background:var(--panel2);padding:10px 15px;border-radius:30px;color:#ffdc83;font-weight:bold}
-.hero{padding:28px;border-radius:24px;background:linear-gradient(120deg,#394b9a,#6746a5,#245e80);display:flex;align-items:center;justify-content:space-between;gap:15px}
-.hero h1{font-size:clamp(28px,5vw,44px);margin:8px 0}
-.hero p{color:#e2e6ff;line-height:1.6}
-.hero-art{font-size:85px}
-.primary{border:0;border-radius:12px;background:var(--cyan);color:#10223b;font-weight:850;padding:12px 18px}
-.section{margin-top:26px}
-.heading{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:13px}
-.heading h2{font-size:21px;margin:0}
-.muted{color:var(--muted);font-size:13px}
-.languages{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
-.lang{background:var(--panel);border:1px solid #30395f;border-radius:17px;padding:15px;cursor:pointer}
-.lang.active,.lang:hover{border-color:var(--cyan);background:var(--panel2)}
-.flag{font-size:30px}.lang b{display:block;margin-top:6px}
-.lang small{color:var(--muted)}
-.tabs{display:flex;gap:8px;overflow:auto;padding:5px 0 12px}
-.tab{white-space:nowrap;background:var(--panel);color:var(--text);border:1px solid #343c61;padding:10px 14px;border-radius:12px}
-.tab.active{background:linear-gradient(120deg,#526de0,#8256ce);border-color:transparent}
-.card{background:var(--panel);border:1px solid #30395f;border-radius:19px;padding:18px}
-.searchrow{display:flex;gap:9px}
-input,select{background:#111832;border:1px solid #3c496e;color:white;padding:12px;border-radius:11px;min-width:0}
-input{width:100%}
-select{width:100%;margin-top:10px}
-.words{display:grid;gap:10px;margin-top:15px}
-.word{display:flex;justify-content:space-between;align-items:center;gap:10px;background:var(--panel2);padding:13px;border-radius:13px}
-.word b{font-size:17px}.word small{display:block;color:var(--muted);margin-top:4px}
-.actions{display:flex;gap:7px;align-items:center}
-.iconbtn{border:1px solid #46527a;background:#303b65;color:white;padding:9px;border-radius:10px}
-.favorite{color:#ffcf67}
-.worddetail{margin-top:7px;color:#b8c4e9;font-size:13px}
-.quizbox{margin-top:15px}
-.answers{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:15px}
-.answer{background:var(--panel2);border:1px solid #3d4a70;color:white;padding:13px;border-radius:12px;text-align:left}
-.answer.correct{background:#175747;border-color:#5de1a7}
-.answer.wrong{background:#653b4a;border-color:#ff9a9a}
-.feedback{min-height:27px;color:var(--muted);margin:12px 0}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
-.stat{background:var(--panel2);padding:14px;border-radius:13px}
-.stat strong{font-size:25px;color:#ffda7a;display:block}
-.empty{text-align:center;color:var(--muted);padding:25px}
-.ai{background:linear-gradient(130deg,#302d68,#203c62);border-radius:16px;padding:18px;line-height:1.7}
-.footer{text-align:center;color:#7886ac;font-size:12px;padding:30px}
-.hidden{display:none!important}
-@media(max-width:650px){
- .wrap{padding:13px}.hero{padding:20px}.hero-art{font-size:55px}
- .languages{grid-template-columns:repeat(2,1fr)}
- .stats{grid-template-columns:1fr 1fr}
- .word{align-items:flex-start}
- .word b{font-size:15px}
- .answers{grid-template-columns:1fr 1fr}
+:root{
+  --bg:#0b1024;
+  --panel:#151e3d;
+  --panel2:#1d2a50;
+  --text:#f5f7ff;
+  --muted:#aab5d3;
+  --accent:#7c5cff;
+  --accent2:#20c9a6;
+  --border:#2a385f;
+}
+body{
+  margin:0;
+  background:linear-gradient(135deg,#0b1024,#121b3c);
+  color:var(--text);
+  font-family:Arial,sans-serif;
+}
+header{
+  padding:25px 16px;
+  text-align:center;
+  background:linear-gradient(120deg,#392a8c,#176b9d);
+}
+header h1{margin:0;font-size:28px}
+header p{color:#e0e8ff;margin:9px 0 0}
+.container{max-width:1100px;margin:auto;padding:16px}
+.panel{
+  background:var(--panel);
+  border:1px solid var(--border);
+  border-radius:17px;
+  padding:16px;
+  margin-bottom:16px;
+}
+h2{font-size:19px;margin-top:0}
+select,input{
+  width:100%;
+  padding:13px;
+  border-radius:10px;
+  border:1px solid var(--border);
+  background:#0e1732;
+  color:white;
+  font-size:15px;
+  outline:none;
+}
+button{
+  border:0;
+  padding:12px 15px;
+  border-radius:10px;
+  background:var(--accent);
+  color:white;
+  font-weight:bold;
+  cursor:pointer;
+}
+button:active{transform:scale(.97)}
+button.secondary{background:#29385f}
+button.green{background:#138e76}
+button.red{background:#b63d5a}
+nav{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:8px;
+  margin-bottom:16px;
+}
+nav button{background:#202d50;font-size:13px}
+nav button.active{background:var(--accent)}
+.section{display:none}
+.section.active{display:block}
+.stats{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:10px;
+}
+.stat{
+  background:var(--panel2);
+  padding:14px 8px;
+  border-radius:13px;
+  text-align:center;
+}
+.stat strong{display:block;font-size:23px;color:#9f8cff}
+.stat span{font-size:12px;color:var(--muted)}
+.word{
+  background:var(--panel2);
+  border:1px solid var(--border);
+  border-radius:13px;
+  padding:14px;
+  margin:10px 0;
+}
+.word-top{
+  display:flex;
+  justify-content:space-between;
+  gap:10px;
+  align-items:center;
+}
+.word h3{margin:0;font-size:18px}
+.translation{color:#a9c7ff;margin:8px 0}
+.example{color:var(--muted);font-size:13px}
+.actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:10px}
+.actions button{font-size:12px;padding:9px 11px}
+.progress{
+  background:#0b1430;
+  height:13px;
+  border-radius:20px;
+  overflow:hidden;
+  margin:12px 0;
+}
+.progress div{
+  height:100%;
+  width:0;
+  background:linear-gradient(90deg,#7c5cff,#20c9a6);
+}
+.small{color:var(--muted);font-size:13px}
+.question{
+  background:var(--panel2);
+  padding:17px;
+  border-radius:13px;
+  margin:12px 0;
+}
+.option{
+  display:block;
+  width:100%;
+  margin:8px 0;
+  text-align:left;
+  background:#30416e;
+}
+.option.correct{background:#138e76}
+.option.wrong{background:#b63d5a}
+footer{text-align:center;padding:22px;color:var(--muted);font-size:12px}
+@media(min-width:700px){
+  nav{grid-template-columns:repeat(6,1fr)}
+  #wordList{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .word{margin:0}
 }
 </style>
 </head>
+
 <body>
-<div class="wrap">
 
 <header>
- <div class="logo">🌍 Language <span>Master PRO</span></div>
- <div class="points">⭐ <span id="points">0</span> хол</div>
+  <h1>🌍 Language Master PRO</h1>
+  <p>Забон омӯз, калима ёд гир, муваффақ шав!</p>
 </header>
 
-<section class="hero">
- <div>
-  <div class="muted">LEARN EVERY DAY</div>
-  <h1>Забони навро<br>бо шавқ омӯз!</h1>
-  <p>Калимаҳоро омӯз, талаффузро гӯш кун ва дониши худро санҷ.</p>
-  <button class="primary" onclick="go('dictionary')">Оғози омӯзиш →</button>
- </div>
- <div class="hero-art">📚✨</div>
-</section>
+<div class="container">
 
-<section class="section">
- <div class="heading">
-  <h2>🌍 Забонро интихоб кун</h2>
- </div>
- <div class="languages" id="languages">
-  <div class="lang active" onclick="choose('en',this)"><div class="flag">🇬🇧</div><b>Англисӣ</b><small>English</small></div>
-  <div class="lang" onclick="choose('ru',this)"><div class="flag">🇷🇺</div><b>Русӣ</b><small>Русский</small></div>
-  <div class="lang" onclick="choose('tj',this)"><div class="flag">🇹🇯</div><b>Тоҷикӣ</b><small>Тоҷикӣ</small></div>
-  <div class="lang" onclick="choose('de',this)"><div class="flag">🇩🇪</div><b>Олмонӣ</b><small>Deutsch</small></div>
-  <div class="lang" onclick="choose('fr',this)"><div class="flag">🇫🇷</div><b>Фаронсавӣ</b><small>Français</small></div>
-  <div class="lang" onclick="choose('es',this)"><div class="flag">🇪🇸</div><b>Испанӣ</b><small>Español</small></div>
- </div>
-</section>
-
-<section class="section">
- <div class="tabs">
-  <button class="tab active" onclick="go('dictionary',this)">📚 Луғат</button>
-  <button class="tab" onclick="go('quiz',this)">🧠 Тест</button>
-  <button class="tab" onclick="go('favorites',this)">⭐ Дӯстдошта</button>
-  <button class="tab" onclick="go('progress',this)">🏆 Пешрафт</button>
-  <button class="tab" onclick="go('teacher',this)">🤖 AI Teacher</button>
- </div>
-
- <div id="dictionary" class="card page">
-  <div class="heading">
-   <h2 id="dictTitle">📚 Луғати англисӣ</h2>
-   <span class="muted" id="wordCount"></span>
-  </div>
-  <div class="searchrow">
-   <input id="search" placeholder="🔍 Калима ҷустуҷӯ кун..." oninput="renderWords()">
-  </div>
-  <select id="category" onchange="renderWords()">
-   <option value="all">Ҳамаи мавзӯъҳо</option>
-   <option value="daily">Ҳаррӯза</option>
-   <option value="family">Оила</option>
-   <option value="school">Мактаб</option>
-   <option value="numbers">Рақамҳо</option>
-   <option value="food">Ғизо</option>
-   <option value="travel">Саёҳат</option>
-   <option value="nature">Табиат</option>
+<div class="panel">
+  <h2>🌐 Интихоби забон</h2>
+  <select id="language">
+    <option value="en">🇬🇧 English</option>
+    <option value="ru">🇷🇺 Русский</option>
+    <option value="tj">🇹🇯 Тоҷикӣ</option>
+    <option value="de">🇩🇪 Deutsch</option>
+    <option value="fr">🇫🇷 Français</option>
+    <option value="es">🇪🇸 Español</option>
   </select>
-  <div class="words" id="words"></div>
- </div>
-
- <div id="quiz" class="card page hidden">
-  <h2>🧠 Санҷиши дониши ту</h2>
-  <p class="muted">Маънои калимаи зеринро интихоб кун:</p>
-  <h2 id="question">Hello</h2>
-  <div class="answers" id="answers"></div>
-  <div class="feedback" id="feedback">Ҷавоби дурустро интихоб кун.</div>
-  <button class="primary" onclick="newQuiz()">Саволи нав →</button>
- </div>
-
- <div id="favorites" class="card page hidden">
-  <h2>⭐ Калимаҳои дӯстдошта</h2>
-  <div class="words" id="favoriteWords"></div>
- </div>
-
- <div id="progress" class="card page hidden">
-  <h2>🏆 Пешрафти омӯзиш</h2>
-  <div class="stats">
-   <div class="stat"><strong id="totalPoints">0</strong><span class="muted">Холҳо</span></div>
-   <div class="stat"><strong id="correctCount">0</strong><span class="muted">Ҷавобҳои дуруст</span></div>
-   <div class="stat"><strong id="favoriteCount">0</strong><span class="muted">Дӯстдошта</span></div>
-  </div>
-  <p class="muted">Ҳар рӯз машқ кун ва донишатро зиёд намо!</p>
- </div>
-
- <div id="teacher" class="card page hidden">
-  <div class="ai">
-   <h2>🤖 AI Teacher</h2>
-   <p>Муаллими зеҳни сунъӣ барои омӯзиши забонҳо.</p>
-   <p>AI Teacher метавонад калимаҳоро шарҳ диҳад, грамматикаро омӯзонад ва машқҳо пешниҳод кунад.</p>
-   <strong>Вазъият: пайвастшавӣ ҳанӯз танзим нашудааст.</strong>
-   <p>Барои фаъол кардани он сервер ва API-и махсус лозим аст. Калиди API-ро дар ин файли HTML ҷойгир накун!</p>
-  </div>
- </div>
-</section>
-
-<footer class="footer">
- Language Master PRO · Омӯзиш бе маҳдудият 🌍
-</footer>
 </div>
 
+<nav>
+  <button class="active" data-tab="home">🏠 Асосӣ</button>
+  <button data-tab="dictionary">📚 Луғат</button>
+  <button data-tab="quiz">🧠 Тест</button>
+  <button data-tab="favorites">⭐ Дӯстдошта</button>
+  <button data-tab="progress">📊 Пешрафт</button>
+  <button data-tab="teacher">🎓 Омӯзгор</button>
+</nav>
+
+<section id="home" class="section active">
+  <div class="panel">
+    <h2>👋 Хуш омадӣ!</h2>
+    <p>Ҳар рӯз калимаҳои нав омӯз ва дониши худро зиёд кун.</p>
+    <div class="stats">
+      <div class="stat"><strong id="totalLearned">0</strong><span>Калимаҳои омӯхта</span></div>
+      <div class="stat"><strong id="points">0</strong><span>Холҳо</span></div>
+      <div class="stat"><strong id="favoritesCount">0</strong><span>Дӯстдоштаҳо</span></div>
+    </div>
+  </div>
+
+  <div class="panel">
+    <h2>🎯 Ҳадафи омӯзиш</h2>
+    <p>Ҳадаф: 10 000 калима дар ҳар забон</p>
+    <div class="progress"><div id="homeBar"></div></div>
+    <p class="small" id="homeProgress">0 / 10000 калима</p>
+    <button onclick="showTab('dictionary')">📚 Оғози омӯзиш</button>
+  </div>
+</section>
+
+<section id="dictionary" class="section">
+  <div class="panel">
+    <h2>📚 Луғати калимаҳо</h2>
+    <input id="search" placeholder="🔎 Ҷустуҷӯи калима..." oninput="renderWords()">
+    <br><br>
+    <select id="category" onchange="renderWords()">
+      <option value="all">Ҳамаи гурӯҳҳо</option>
+      <option value="daily">Ҳаррӯза</option>
+      <option value="people">Одамон</option>
+      <option value="food">Ғизо</option>
+      <option value="nature">Табиат</option>
+      <option value="school">Мактаб</option>
+      <option value="travel">Сафар</option>
+    </select>
+  </div>
+  <div id="wordList"></div>
+  <p id="emptyWords" class="small" style="display:none;text-align:center">Калима ёфт нашуд.</p>
+</section>
+
+<section id="quiz" class="section">
+  <div class="panel">
+    <h2>🧠 Санҷиши дониш</h2>
+    <p class="small">Ҷавоби дурустро интихоб кун. Барои ҳар ҷавоби дуруст 10 хол мегирӣ.</p>
+    <div id="quizArea">
+      <button onclick="startQuiz()">▶️ Оғози тест</button>
+    </div>
+  </div>
+</section>
+
+<section id="favorites" class="section">
+  <div class="panel">
+    <h2>⭐ Калимаҳои дӯстдошта</h2>
+    <div id="favoriteList"></div>
+  </div>
+</section>
+
+<section id="progress" class="section">
+  <div class="panel">
+    <h2>📊 Пешрафти омӯзиш</h2>
+    <h3 id="progressLanguage">English</h3>
+    <div class="progress"><div id="progressBar"></div></div>
+    <p id="progressText">0 / 10000</p>
+    <div class="stats">
+      <div class="stat"><strong id="progressLearned">0</strong><span>Омӯхта</span></div>
+      <div class="stat"><strong id="progressPoints">0</strong><span>Холҳо</span></div>
+      <div class="stat"><strong id="progressQuiz">0</strong><span>Ҷавобҳои дуруст</span></div>
+    </div>
+    <p class="small">Пешрафт барои ҳар забон алоҳида нигоҳ дошта мешавад.</p>
+  </div>
+</section>
+
+<section id="teacher" class="section">
+  <div class="panel">
+    <h2>🎓 Омӯзгори забон</h2>
+    <p>Ин бахш барои машқи ҷумлаҳо ва омӯзиши мустақил аст.</p>
+    <p class="small">Ин версия ҳоло ба сервери зеҳни сунъӣ пайваст нест.</p>
+    <div class="question">
+      <h3>✍️ Машқи имрӯз</h3>
+      <p id="teacherTask">Ҷумлаи «Ман забон меомӯзам»-ро ба забони интихобшуда навис.</p>
+      <textarea id="teacherAnswer" rows="3" placeholder="Ҷавоби худро навис..." style="width:100%;padding:12px;border-radius:10px;background:#0e1732;color:white;border:1px solid #2a385f"></textarea>
+      <br><br>
+      <button onclick="checkTeacher()">Санҷидани ҷавоб</button>
+      <p id="teacherResult"></p>
+    </div>
+  </div>
+</section>
+
+</div>
+
+<footer>
+  Language Master PRO © 2026<br>
+  Омӯзиш — калиди муваффақият! 🌟
+</footer>
+
 <script>
-const dictionary={
+const GOAL = 10000;
+
+const languages = {
+  en:"English",
+  ru:"Русский",
+  tj:"Тоҷикӣ",
+  de:"Deutsch",
+  fr:"Français",
+  es:"Español"
+};
+
+const dictionary = {
 en:[
 ["Hello","Салом","daily","Hello, my friend."],
 ["Goodbye","Хайр","daily","Goodbye, see you tomorrow."],
-["Please","Лутфан","daily","Please help me."],
 ["Thank you","Ташаккур","daily","Thank you very much."],
+["Please","Лутфан","daily","Please help me."],
 ["Yes","Ҳа","daily","Yes, I understand."],
 ["No","Не","daily","No, thank you."],
-["Good morning","Субҳ ба хайр","daily","Good morning, everyone."],
-["Friend","Дӯст","daily","He is my friend."],
-["Mother","Модар","family","My mother is kind."],
-["Father","Падар","family","My father is at home."],
-["Brother","Бародар","family","I have a brother."],
-["Sister","Хоҳар","family","My sister is a student."],
-["Family","Оила","family","I love my family."],
-["Book","Китоб","school","This is my book."],
-["School","Мактаб","school","I go to school."],
-["Teacher","Муаллим","school","My teacher is nice."],
-["Student","Хонанда","school","I am a student."],
-["Pen","Қалам","school","Give me a pen."],
-["One","Як","numbers","One, two, three."],
-["Two","Ду","numbers","I have two books."],
-["Three","Се","numbers","Three students are here."],
-["Four","Чор","numbers","Four apples."],
-["Five","Панҷ","numbers","Five days."],
+["Friend","Дӯст","people","He is my friend."],
+["Family","Оила","people","My family is happy."],
+["Mother","Модар","people","My mother is kind."],
+["Father","Падар","people","My father is strong."],
+["Brother","Бародар","people","My brother is young."],
+["Sister","Хоҳар","people","My sister is smart."],
 ["Water","Об","food","I drink water."],
 ["Bread","Нон","food","I eat bread."],
 ["Apple","Себ","food","This apple is red."],
-["Milk","Шир","food","I like milk."],
-["Food","Ғизо","food","The food is good."],
-["Travel","Саёҳат","travel","I love travel."],
-["Airport","Фурудгоҳ","travel","Where is the airport?"],
-["Hotel","Меҳмонхона","travel","The hotel is big."],
-["Car","Мошин","travel","This is my car."],
+["Milk","Шир","food","Milk is good."],
+["Food","Хӯрок","food","The food is delicious."],
+["School","Мактаб","school","I go to school."],
+["Teacher","Муаллим","school","My teacher is kind."],
+["Student","Хонанда","school","I am a student."],
+["Book","Китоб","school","This is my book."],
+["Pen","Қалам","school","I have a pen."],
 ["Sun","Офтоб","nature","The sun is bright."],
 ["Moon","Моҳ","nature","The moon is beautiful."],
-["Tree","Дарахт","nature","That tree is tall."],
-["River","Дарё","nature","The river is long."]
+["Tree","Дарахт","nature","The tree is tall."],
+["Flower","Гул","nature","This flower is beautiful."],
+["Mountain","Кӯҳ","nature","The mountain is high."],
+["Car","Мошин","travel","The car is fast."],
+["Road","Роҳ","travel","The road is long."],
+["City","Шаҳр","travel","This city is beautiful."],
+["Airport","Фурудгоҳ","travel","We are at the airport."]
 ],
 ru:[
 ["Привет","Салом","daily","Привет, мой друг."],
 ["Пока","Хайр","daily","Пока, до завтра."],
-["Спасибо","Ташаккур","daily","Спасибо большое."],
+["Спасибо","Ташаккур","daily","Большое спасибо."],
 ["Пожалуйста","Лутфан","daily","Помогите, пожалуйста."],
 ["Да","Ҳа","daily","Да, я понимаю."],
 ["Нет","Не","daily","Нет, спасибо."],
-["Доброе утро","Субҳ ба хайр","daily","Доброе утро!"],
-["Друг","Дӯст","daily","Он мой друг."],
-["Мама","Модар","family","Моя мама добрая."],
-["Папа","Падар","family","Мой папа дома."],
-["Брат","Бародар","family","У меня есть брат."],
-["Сестра","Хоҳар","family","Моя сестра учится."],
-["Семья","Оила","family","Я люблю свою семью."],
-["Книга","Китоб","school","Это моя книга."],
-["Школа","Мактаб","school","Я иду в школу."],
-["Учитель","Муаллим","school","Мой учитель хороший."],
-["Ученик","Хонанда","school","Я ученик."],
-["Ручка","Қалам","school","Дай мне ручку."],
-["Один","Як","numbers","Один, два, три."],
-["Два","Ду","numbers","У меня две книги."],
-["Три","Се","numbers","Три ученика."],
-["Четыре","Чор","numbers","Четыре яблока."],
-["Пять","Панҷ","numbers","Пять дней."],
+["Друг","Дӯст","people","Он мой друг."],
+["Семья","Оила","people","Моя семья счастлива."],
+["Мама","Модар","people","Моя мама добрая."],
+["Папа","Падар","people","Мой папа сильный."],
+["Брат","Бародар","people","Мой брат молодой."],
+["Сестра","Хоҳар","people","Моя сестра умная."],
 ["Вода","Об","food","Я пью воду."],
 ["Хлеб","Нон","food","Я ем хлеб."],
 ["Яблоко","Себ","food","Это красное яблоко."],
-["Молоко","Шир","food","Я люблю молоко."],
-["Еда","Ғизо","food","Еда вкусная."],
-["Путешествие","Саёҳат","travel","Я люблю путешествия."],
-["Аэропорт","Фурудгоҳ","travel","Где аэропорт?"],
-["Гостиница","Меҳмонхона","travel","Гостиница большая."],
-["Машина","Мошин","travel","Это моя машина."],
+["Молоко","Шир","food","Молоко полезное."],
+["Еда","Хӯрок","food","Еда вкусная."],
+["Школа","Мактаб","school","Я иду в школу."],
+["Учитель","Муаллим","school","Мой учитель добрый."],
+["Ученик","Хонанда","school","Я ученик."],
+["Книга","Китоб","school","Это моя книга."],
+["Ручка","Қалам","school","У меня есть ручка."],
 ["Солнце","Офтоб","nature","Солнце яркое."],
 ["Луна","Моҳ","nature","Луна красивая."],
-["Дерево","Дарахт","nature","Это высокое дерево."],
-["Река","Дарё","nature","Река длинная."]
+["Дерево","Дарахт","nature","Дерево высокое."],
+["Цветок","Гул","nature","Этот цветок красивый."],
+["Гора","Кӯҳ","nature","Гора высокая."],
+["Машина","Мошин","travel","Машина быстрая."],
+["Дорога","Роҳ","travel","Дорога длинная."],
+["Город","Шаҳр","travel","Этот город красивый."],
+["Аэропорт","Фурудгоҳ","travel","Мы в аэропорту."]
 ],
 tj:[
 ["Салом","Hello","daily","Салом, дӯсти ман."],
 ["Хайр","Goodbye","daily","Хайр, то пагоҳ."],
-["Лутфан","Please","daily","Лутфан, кӯмак кун."],
 ["Ташаккур","Thank you","daily","Ташаккури зиёд."],
+["Лутфан","Please","daily","Лутфан ба ман ёрӣ деҳ."],
 ["Ҳа","Yes","daily","Ҳа, ман мефаҳмам."],
 ["Не","No","daily","Не, ташаккур."],
-["Субҳ ба хайр","Good morning","daily","Субҳ ба хайр!"],
-["Дӯст","Friend","daily","Ӯ дӯсти ман аст."],
-["Модар","Mother","family","Модари ман меҳрубон аст."],
-["Падар","Father","family","Падари ман дар хона аст."],
-["Бародар","Brother","family","Ман бародар дорам."],
-["Хоҳар","Sister","family","Хоҳари ман хонанда аст."],
-["Оила","Family","family","Ман оилаи худро дӯст медорам."],
-["Китоб","Book","school","Ин китоби ман аст."],
-["Мактаб","School","school","Ман ба мактаб меравам."],
-["Муаллим","Teacher","school","Муаллими ман хуб аст."],
-["Хонанда","Student","school","Ман хонанда ҳастам."],
-["Қалам","Pen","school","Ба ман қалам деҳ."],
-["Як","One","numbers","Як, ду, се."],
-["Ду","Two","numbers","Ман ду китоб дорам."],
-["Се","Three","numbers","Се хонанда."],
-["Чор","Four","numbers","Чор себ."],
-["Панҷ","Five","numbers","Панҷ рӯз."],
+["Дӯст","Friend","people","Ӯ дӯсти ман аст."],
+["Оила","Family","people","Оилаи ман хушбахт аст."],
+["Модар","Mother","people","Модари ман меҳрубон аст."],
+["Падар","Father","people","Падари ман қавӣ аст."],
+["Бародар","Brother","people","Бародари ман ҷавон аст."],
+["Хоҳар","Sister","people","Хоҳари ман доно аст."],
 ["Об","Water","food","Ман об менӯшам."],
 ["Нон","Bread","food","Ман нон мехӯрам."],
 ["Себ","Apple","food","Ин себ сурх аст."],
-["Шир","Milk","food","Ман ширро дӯст медорам."],
-["Ғизо","Food","food","Ғизо болаззат аст."],
-["Саёҳат","Travel","travel","Ман саёҳатро дӯст медорам."],
-["Фурудгоҳ","Airport","travel","Фурудгоҳ дар куҷост?"],
-["Меҳмонхона","Hotel","travel","Меҳмонхона калон аст."],
-["Мошин","Car","travel","Ин мошини ман аст."],
+["Шир","Milk","food","Шир фоиданок аст."],
+["Хӯрок","Food","food","Хӯрок болаззат аст."],
+["Мактаб","School","school","Ман ба мактаб меравам."],
+["Муаллим","Teacher","school","Муаллими ман хуб аст."],
+["Хонанда","Student","school","Ман хонанда ҳастам."],
+["Китоб","Book","school","Ин китоби ман аст."],
+["Қалам","Pen","school","Ман қалам дорам."],
 ["Офтоб","Sun","nature","Офтоб равшан аст."],
 ["Моҳ","Moon","nature","Моҳ зебо аст."],
-["Дарахт","Tree","nature","Он дарахт баланд аст."],
-["Дарё","River","nature","Дарё дароз аст."]
+["Дарахт","Tree","nature","Дарахт баланд аст."],
+["Гул","Flower","nature","Ин гул зебо аст."],
+["Кӯҳ","Mountain","nature","Кӯҳ баланд аст."],
+["Мошин","Car","travel","Мошин тез аст."],
+["Роҳ","Road","travel","Роҳ дароз аст."],
+["Шаҳр","City","travel","Ин шаҳр зебо аст."],
+["Фурудгоҳ","Airport","travel","Мо дар фурудгоҳ ҳастем."]
 ],
 de:[
 ["Hallo","Салом","daily","Hallo, mein Freund."],
 ["Tschüss","Хайр","daily","Tschüss, bis morgen."],
-["Bitte","Лутфан","daily","Hilf mir bitte."],
-["Danke","Ташаккур","daily","Danke schön."],
+["Danke","Ташаккур","daily","Vielen Dank."],
+["Bitte","Лутфан","daily","Bitte hilf mir."],
 ["Ja","Ҳа","daily","Ja, ich verstehe."],
 ["Nein","Не","daily","Nein, danke."],
-["Guten Morgen","Субҳ ба хайр","daily","Guten Morgen!"],
-["Freund","Дӯст","daily","Er ist mein Freund."],
-["Mutter","Модар","family","Meine Mutter ist nett."],
-["Vater","Падар","family","Mein Vater ist zu Hause."],
-["Bruder","Бародар","family","Ich habe einen Bruder."],
-["Schwester","Хоҳар","family","Meine Schwester lernt."],
-["Familie","Оила","family","Ich liebe meine Familie."],
-["Buch","Китоб","school","Das ist mein Buch."],
+["Freund","Дӯст","people","Er ist mein Freund."],
+["Familie","Оила","people","Meine Familie ist glücklich."],
+["Mutter","Модар","people","Meine Mutter ist nett."],
+["Vater","Падар","people","Mein Vater ist stark."],
+["Bruder","Бародар","people","Mein Bruder ist jung."],
+["Schwester","Хоҳар","people","Meine Schwester ist klug."],
+["Wasser","Об","food","Ich trinke Wasser."],
+["Brot","Нон","food","Ich esse Brot."],
+["Apfel","Себ","food","Der Apfel ist rot."],
+["Milch","Шир","food","Milch ist gut."],
+["Essen","Хӯрок","food","Das Essen ist lecker."],
 ["Schule","Мактаб","school","Ich gehe zur Schule."],
 ["Lehrer","Муаллим","school","Mein Lehrer ist nett."],
 ["Schüler","Хонанда","school","Ich bin Schüler."],
-["Stift","Қалам","school","Gib mir einen Stift."],
-["Eins","Як","numbers","Eins, zwei, drei."],
-["Zwei","Ду","numbers","Zwei Bücher."],
-["Drei","Се","numbers","Drei Schüler."],
-["Vier","Чор","numbers","Vier Äpfel."],
-["Fünf","Панҷ","numbers","Fünf Tage."],
-["Wasser","Об","food","Ich trinke Wasser."],
-["Brot","Нон","food","Ich esse Brot."],
-["Apfel","Себ","food","Ein roter Apfel."],
-["Milch","Шир","food","Ich mag Milch."],
-["Essen","Ғизо","food","Das Essen ist gut."],
-["Reise","Саёҳат","travel","Ich liebe Reisen."],
-["Flughafen","Фурудгоҳ","travel","Wo ist der Flughafen?"],
-["Hotel","Меҳмонхона","travel","Das Hotel ist groß."],
-["Auto","Мошин","travel","Das ist mein Auto."],
+["Buch","Китоб","school","Das ist mein Buch."],
+["Stift","Қалам","school","Ich habe einen Stift."],
 ["Sonne","Офтоб","nature","Die Sonne scheint."],
 ["Mond","Моҳ","nature","Der Mond ist schön."],
 ["Baum","Дарахт","nature","Der Baum ist hoch."],
-["Fluss","Дарё","nature","Der Fluss ist lang."]
+["Blume","Гул","nature","Die Blume ist schön."],
+["Berg","Кӯҳ","nature","Der Berg ist hoch."],
+["Auto","Мошин","travel","Das Auto ist schnell."],
+["Straße","Роҳ","travel","Die Straße ist lang."],
+["Stadt","Шаҳр","travel","Die Stadt ist schön."],
+["Flughafen","Фурудгоҳ","travel","Wir sind am Flughafen."]
 ],
 fr:[
 ["Bonjour","Салом","daily","Bonjour, mon ami."],
 ["Au revoir","Хайр","daily","Au revoir, à demain."],
-["S'il vous plaît","Лутфан","daily","Aidez-moi, s'il vous plaît."],
 ["Merci","Ташаккур","daily","Merci beaucoup."],
+["S'il vous plaît","Лутфан","daily","Aidez-moi, s'il vous plaît."],
 ["Oui","Ҳа","daily","Oui, je comprends."],
 ["Non","Не","daily","Non, merci."],
-["Bon matin","Субҳ ба хайр","daily","Bonjour à tous."],
-["Ami","Дӯст","daily","Il est mon ami."],
-["Mère","Модар","family","Ma mère est gentille."],
-["Père","Падар","family","Mon père est à la maison."],
-["Frère","Бародар","family","J'ai un frère."],
-["Sœur","Хоҳар","family","Ma sœur étudie."],
-["Famille","Оила","family","J'aime ma famille."],
-["Livre","Китоб","school","C'est mon livre."],
+["Ami","Дӯст","people","Il est mon ami."],
+["Famille","Оила","people","Ma famille est heureuse."],
+["Mère","Модар","people","Ma mère est gentille."],
+["Père","Падар","people","Mon père est fort."],
+["Frère","Бародар","people","Mon frère est jeune."],
+["Sœur","Хоҳар","people","Ma sœur est intelligente."],
+["Eau","Об","food","Je bois de l'eau."],
+["Pain","Нон","food","Je mange du pain."],
+["Pomme","Себ","food","Cette pomme est rouge."],
+["Lait","Шир","food","Le lait est bon."],
+["Nourriture","Хӯрок","food","La nourriture est délicieuse."],
 ["École","Мактаб","school","Je vais à l'école."],
 ["Professeur","Муаллим","school","Mon professeur est gentil."],
 ["Élève","Хонанда","school","Je suis élève."],
-["Stylo","Қалам","school","Donne-moi un stylo."],
-["Un","Як","numbers","Un, deux, trois."],
-["Deux","Ду","numbers","Deux livres."],
-["Trois","Се","numbers","Trois élèves."],
-["Quatre","Чор","numbers","Quatre pommes."],
-["Cinq","Панҷ","numbers","Cinq jours."],
-["Eau","Об","food","Je bois de l'eau."],
-["Pain","Нон","food","Je mange du pain."],
-["Pomme","Себ","food","Une pomme rouge."],
-["Lait","Шир","food","J'aime le lait."],
-["Nourriture","Ғизо","food","La nourriture est bonne."],
-["Voyage","Саёҳат","travel","J'aime voyager."],
-["Aéroport","Фурудгоҳ","travel","Où est l'aéroport?"],
-["Hôtel","Меҳмонхона","travel","L'hôtel est grand."],
-["Voiture","Мошин","travel","C'est ma voiture."],
+["Livre","Китоб","school","C'est mon livre."],
+["Stylo","Қалам","school","J'ai un stylo."],
 ["Soleil","Офтоб","nature","Le soleil brille."],
 ["Lune","Моҳ","nature","La lune est belle."],
-["Arbre","Дарахт","nature","Cet arbre est grand."],
-["Rivière","Дарё","nature","La rivière est longue."]
+["Arbre","Дарахт","nature","L'arbre est grand."],
+["Fleur","Гул","nature","Cette fleur est belle."],
+["Montagne","Кӯҳ","nature","La montagne est haute."],
+["Voiture","Мошин","travel","La voiture est rapide."],
+["Route","Роҳ","travel","La route est longue."],
+["Ville","Шаҳр","travel","Cette ville est belle."],
+["Aéroport","Фурудгоҳ","travel","Nous sommes à l'aéroport."]
 ],
 es:[
 ["Hola","Салом","daily","Hola, mi amigo."],
 ["Adiós","Хайр","daily","Adiós, hasta mañana."],
-["Por favor","Лутфан","daily","Ayúdame, por favor."],
 ["Gracias","Ташаккур","daily","Muchas gracias."],
+["Por favor","Лутфан","daily","Ayúdame, por favor."],
 ["Sí","Ҳа","daily","Sí, entiendo."],
 ["No","Не","daily","No, gracias."],
-["Buenos días","Субҳ ба хайр","daily","Buenos días a todos."],
-["Amigo","Дӯст","daily","Él es mi amigo."],
-["Madre","Модар","family","Mi madre es amable."],
-["Padre","Падар","family","Mi padre está en casa."],
-["Hermano","Бародар","family","Tengo un hermano."],
-["Hermana","Хоҳар","family","Mi hermana estudia."],
-["Familia","Оила","family","Amo a mi familia."],
-["Libro","Китоб","school","Este es mi libro."],
-["Escuela","Мактаб","school","Voy a la escuela."],
-["Profesor","Муаллим","school","Mi profesor es bueno."],
-["Estudiante","Хонанда","school","Soy estudiante."],
-["Bolígrafo","Қалам","school","Dame un bolígrafo."],
-["Uno","Як","numbers","Uno, dos, tres."],
-["Dos","Ду","numbers","Dos libros."],
-["Tres","Се","numbers","Tres estudiantes."],
-["Cuatro","Чор","numbers","Cuatro manzanas."],
-["Cinco","Панҷ","numbers","Cinco días."],
+["Amigo","Дӯст","people","Él es mi amigo."],
+["Familia","Оила","people","Mi familia es feliz."],
+["Madre","Модар","people","Mi madre es amable."],
+["Padre","Падар","people","Mi padre es fuerte."],
+["Hermano","Бародар","people","Mi hermano es joven."],
+["Hermana","Хоҳар","people","Mi hermana es inteligente."],
 ["Agua","Об","food","Bebo agua."],
 ["Pan","Нон","food","Como pan."],
-["Manzana","Себ","food","Una manzana roja."],
-["Leche","Шир","food","Me gusta la leche."],
-["Comida","Ғизо","food","La comida está buena."],
-["Viaje","Саёҳат","travel","Me gusta viajar."],
-["Aeropuerto","Фурудгоҳ","travel","¿Dónde está el aeropuerto?"],
-["Hotel","Меҳмонхона","travel","El hotel es grande."],
-["Coche","Мошин","travel","Este es mi coche."],
+["Manzana","Себ","food","Esta manzana es roja."],
+["Leche","Шир","food","La leche es buena."],
+["Comida","Хӯрок","food","La comida es deliciosa."],
+["Escuela","Мактаб","school","Voy a la escuela."],
+["Profesor","Муаллим","school","Mi profesor es amable."],
+["Estudiante","Хонанда","school","Soy estudiante."],
+["Libro","Китоб","school","Este es mi libro."],
+["Bolígrafo","Қалам","school","Tengo un bolígrafo."],
 ["Sol","Офтоб","nature","El sol brilla."],
-["Luna","Моҳ","nature","La luna es bonita."],
-["Árbol","Дарахт","nature","Ese árbol es alto."],
-["Río","Дарё","nature","El río es largo."]
+["Luna","Моҳ","nature","La luna es hermosa."],
+["Árbol","Дарахт","nature","El árbol es alto."],
+["Flor","Гул","nature","Esta flor es bonita."],
+["Montaña","Кӯҳ","nature","La montaña es alta."],
+["Coche","Мошин","travel","El coche es rápido."],
+["Camino","Роҳ","travel","El camino es largo."],
+["Ciudad","Шаҳр","travel","Esta ciudad es hermosa."],
+["Aeropuerto","Фурудгоҳ","travel","Estamos en el aeropuerto."]
 ]
 };
 
-const voices={en:"en-US",ru:"ru-RU",tj:"tg-TJ",de:"de-DE",fr:"fr-FR",es:"es-ES"};
-let current="en";
-let points=Number(localStorage.getItem("lm_points")||0);
-let correct=Number(localStorage.getItem("lm_correct")||0);
-let favorites=JSON.parse(localStorage.getItem("lm_favorites")||"[]");
-let quizItem=null,answered=false;
+const state = JSON.parse(localStorage.getItem("lmpro") || "{}");
+
+if(!state.points) state.points={};
+if(!state.learned) state.learned={};
+if(!state.favorites) state.favorites={};
+if(!state.correct) state.correct={};
+
+let currentLang="en";
+let quizWords=[];
+let quizIndex=0;
+let quizScore=0;
 
 function save(){
- localStorage.setItem("lm_points",points);
- localStorage.setItem("lm_correct",correct);
- localStorage.setItem("lm_favorites",JSON.stringify(favorites));
- updateStats();
+  localStorage.setItem("lmpro",JSON.stringify(state));
 }
-function updateStats(){
- document.getElementById("points").textContent=points;
- document.getElementById("totalPoints").textContent=points;
- document.getElementById("correctCount").textContent=correct;
- document.getElementById("favoriteCount").textContent=favorites.length;
+
+function getData(obj){
+  if(!obj[currentLang]) obj[currentLang]=[];
+  return obj[currentLang];
 }
-function choose(lang,el){
- current=lang;
- document.querySelectorAll(".lang").forEach(x=>x.classList.remove("active"));
- el.classList.add("active");
- const names={en:"англисӣ",ru:"русӣ",tj:"тоҷикӣ",de:"олмонӣ",fr:"фаронсавӣ",es:"испанӣ"};
- document.getElementById("dictTitle").textContent="📚 Луғати "+names[lang];
- renderWords();
- newQuiz();
+
+function getPoints(){return state.points[currentLang]||0}
+function getLearned(){return getData(state.learned)}
+function getFavorites(){return getData(state.favorites)}
+function getCorrect(){return state.correct[currentLang]||0}
+
+function showTab(id){
+  document.querySelectorAll(".section").forEach(s=>s.classList.remove("active"));
+  document.querySelectorAll("nav button").forEach(b=>b.classList.remove("active"));
+  document.getElementById(id).classList.add("active");
+  const button=document.querySelector('[data-tab="'+id+'"]');
+  if(button)button.classList.add("active");
+
+  if(id==="dictionary")renderWords();
+  if(id==="favorites")renderFavorites();
+  if(id==="progress")renderProgress();
 }
-function go(page,el){
- document.querySelectorAll(".page").forEach(x=>x.classList.add("hidden"));
- document.getElementById(page).classList.remove("hidden");
- if(el){
- document.querySelectorAll(".tab").forEach(x=>x.classList.remove("active"));
- el.classList.add("active");
- }else{
- document.querySelectorAll(".tab").forEach(x=>x.classList.remove("active"));
- document.querySelectorAll(".tab").forEach(x=>{
-  if(x.getAttribute("onclick").includes("'"+page+"'"))x.classList.add("active");
- });
- }
- if(page==="favorites")renderFavorites();
- if(page==="progress")updateStats();
-}
-function speak(word){
- if(!("speechSynthesis" in window)){
- alert("Талаффуз дар браузери шумо дастгирӣ намешавад.");return;
- }
- speechSynthesis.cancel();
- const u=new SpeechSynthesisUtterance(word);
- u.lang=voices[current];u.rate=.85;
- speechSynthesis.speak(u);
-}
-function renderWords(){
- const query=document.getElementById("search").value.toLowerCase().trim();
- const category=document.getElementById("category").value;
- const list=dictionary[current].filter(w=>
- (category==="all"||w[2]===category)&&
- (w[0].toLowerCase().includes(query)||w[1].toLowerCase().includes(query))
- );
- document.getElementById("wordCount").textContent=list.length+" калима";
- const box=document.getElementById("words");
- if(!list.length){box.innerHTML='<div class="empty">Калима ёфт нашуд.</div>';return;}
- box.innerHTML=list.map(w=>{
- const id=current+"|"+w[0];
- const fav=favorites.includes(id);
- return `<div class="word">
- <div><b>${w[0]}</b><small>${w[1]}</small><div class="worddetail">${w[3]}</div></div>
- <div class="actions">
- <button class="iconbtn" onclick="speak(${JSON.stringify(w[0])})">🔊</button>
- <button class="iconbtn ${fav?"favorite":""}" onclick="toggleFavorite(${JSON.stringify(id)})">${fav?"⭐":"☆"}</button>
- </div></div>`;
- }).join("");
-}
-function toggleFavorite(id){
- if(favorites.includes(id))favorites=favorites.filter(x=>x!==id);
- else favorites.push(id);
- save();renderWords();renderFavorites();
-}
-function renderFavorites(){
- const box=document.getElementById("favoriteWords");
- const list=favorites.map(id=>{
- const [lang,word]=id.split("|");
- return {lang,w:dictionary[lang]?.find(x=>x[0]===word)};
- }).filter(x=>x.w);
- if(!list.length){box.innerHTML='<div class="empty">Ҳоло калимаи дӯстдошта надорӣ ⭐</div>';return;}
- box.innerHTML=list.map(x=>`<div class="word">
- <div><b>${x.w[0]}</b><small>${x.w[1]} · ${x.lang.toUpperCase()}</small></div>
- <button class="iconbtn" onclick="speakFavorite(${JSON.stringify(x.w[0])},'${x.lang}')">🔊</button>
- </div>`).join("");
-}
-function speakFavorite(word,lang){
- const old=current;current=lang;speak(word);current=old;
-}
-function newQuiz(){
- const list=dictionary[current];
- quizItem=list[Math.floor(Math.random()*list.length)];
- answered=false;
- document.getElementById("question").textContent=quizItem[0];
- document.getElementById("feedback").textContent="Ҷавоби дурустро интихоб кун.";
- let choices=[quizItem[1]];
- while(choices.length<4){
-  const x=list[Math.floor(Math.random()*list.length)][1];
-  if(!choices.includes(x))choices.push(x);
- }
- choices.sort(()=>Math.random()-.5);
- document.getElementById("answers").innerHTML=choices.map(a=>
- `<button class="answer" onclick="checkAnswer(this,${JSON.stringify(a)})">${a}</button>`
- ).join("");
-}
-function checkAnswer(btn,value){
- if(answered)return;
- answered=true;
- const buttons=[...document.querySelectorAll(".answer")];
- buttons.forEach(b=>{
-  if(b.textContent===quizItem[1])b.classList.add("correct");
- });
- if(value===quizItem[1]){
-  points+=10;correct++;
-  document.getElementById("feedback").textContent="Офарин! Ҷавоби дуруст! +10 хол 🎉";
- }else{
-  btn.classList.add("wrong");
-  document.getElementById("feedback").textContent="Кӯшиши хуб! Ҷавоби дуруст сабз нишон дода шуд.";
- }
- save();
-}
-document.getElementById("search").addEventListener("keydown",e=>{
- if(e.key==="Escape"){e.target.value="";renderWords();}
+
+document.querySelectorAll("nav button").forEach(button=>{
+  button.addEventListener("click",()=>showTab(button.dataset.tab));
 });
-renderWords();
-newQuiz();
-updateStats();
+
+document.getElementById("language").addEventListener("change",e=>{
+  currentLang=e.target.value;
+  updateAll();
+});
+
+function speak(word){
+  if(!("speechSynthesis" in window)){
+    alert("Овоз дар ин браузер дастгирӣ намешавад.");
+    return;
+  }
+  speechSynthesis.cancel();
+  const utterance=new SpeechSynthesisUtterance(word);
+  const voices={
+    en:"en-US",ru:"ru-RU",tj:"tg-TJ",
+    de:"de-DE",fr:"fr-FR",es:"es-ES"
+  };
+  utterance.lang=voices[currentLang];
+  speechSynthesis.speak(utterance);
+}
+
+function escapeHTML(value){
+  return String(value).replace(/[&<>"']/g,char=>({
+    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+  }[char]));
+}
+
+function renderWords(){
+  const query=document.getElementById("search").value.toLowerCase().trim();
+  const category=document.getElementById("category").value;
+  const list=document.getElementById("wordList");
+  list.innerHTML="";
+
+  const words=dictionary[currentLang].filter(w=>{
+    const matches=(w[0]+" "+w[1]).toLowerCase().includes(query);
+    return matches&&(category==="all"||w[2]===category);
+  });
+
+  document.getElementById("emptyWords").style.display=words.length?"none":"block";
+
+  words.forEach((word)=>{
+    const learned=getLearned().includes(word[0]);
+    const favorite=getFavorites().includes(word[0]);
+
+    const card=document.createElement("div");
+    card.className="word";
+    card.innerHTML=`
+      <div class="word-top">
+        <h3>${escapeHTML(word[0])}</h3>
+        <span>${learned?"✅":"📖"}</span>
+      </div>
+      <div class="translation">${escapeHTML(word[1])}</div>
+      <div class="example">${escapeHTML(word[3])}</div>
+      <div class="actions">
+        <button class="green" data-action="learn">${learned?"Омӯхта шуд":"Омӯхтам"}</button>
+        <button class="secondary" data-action="speak">🔊 Гӯш кардан</button>
+        <button class="secondary" data-action="favorite">${favorite?"★":"☆"} Дӯстдошта</button>
+      </div>`;
+
+    card.querySelector('[data-action="learn"]').onclick=()=>toggleLearned(word[0]);
+    card.querySelector('[data-action="speak"]').onclick=()=>speak(word[0]);
+    card.querySelector('[data-action="favorite"]').onclick=()=>toggleFavorite(word[0]);
+    list.appendChild(card);
+  });
+}
+
+function toggleLearned(word){
+  const learned=getLearned();
+  if(learned.includes(word)){
+    alert("Ин калима аллакай омӯхта шудааст.");
+    return;
+  }
+  learned.push(word);
+  state.points[currentLang]=getPoints()+2;
+  save();
+  updateAll();
+  renderWords();
+}
+
+function toggleFavorite(word){
+  const favorites=getFavorites();
+  const index=favorites.indexOf(word);
+  if(index>=0)favorites.splice(index,1);
+  else favorites.push(word);
+  save();
+  updateAll();
+  renderWords();
+}
+
+function renderFavorites(){
+  const list=document.getElementById("favoriteList");
+  list.innerHTML="";
+  const favorites=getFavorites();
+
+  if(!favorites.length){
+    list.innerHTML='<p class="small">Ҳоло калимаи дӯстдошта надорӣ.</p>';
+    return;
+  }
+
+  favorites.forEach(word=>{
+    const data=dictionary[currentLang].find(w=>w[0]===word);
+    if(!data)return;
+
+    const card=document.createElement("div");
+    card.className="word";
+    card.innerHTML=`
+      <h3>${escapeHTML(data[0])}</h3>
+      <p class="translation">${escapeHTML(data[1])}</p>
+      <div class="actions">
+        <button class="secondary">🔊 Гӯш кардан</button>
+        <button class="red">Хориҷ кардан</button>
+      </div>`;
+    card.querySelectorAll("button")[0].onclick=()=>speak(data[0]);
+    card.querySelectorAll("button")[1].onclick=()=>toggleFavorite(data[0]);
+    list.appendChild(card);
+  });
+}
+
+function startQuiz(){
+  quizWords=[...dictionary[currentLang]].sort(()=>Math.random()-.5).slice(0,10);
+  quizIndex=0;
+  quizScore=0;
+  showQuestion();
+}
+
+function showQuestion(){
+  const area=document.getElementById("quizArea");
+
+  if(quizIndex>=quizWords.length){
+    area.innerHTML=`
+      <h3>🎉 Тест анҷом ёфт!</h3>
+      <p>Ҷавобҳои дуруст: ${quizScore} аз ${quizWords.length}</p>
+      <button onclick="startQuiz()">🔄 Бозӣ кардан</button>`;
+    return;
+  }
+
+  const current=quizWords[quizIndex];
+  const wrong=dictionary[currentLang]
+    .filter(w=>w[0]!==current[0])
+    .sort(()=>Math.random()-.5)
+    .slice(0,3);
+
+  const options=[current,...wrong].sort(()=>Math.random()-.5);
+
+  area.innerHTML=`
+    <p class="small">Саволи ${quizIndex+1} аз ${quizWords.length}</p>
+    <div class="question">
+      <h2>${escapeHTML(current[0])}</h2>
+      <p>Тарҷумаи дурустро интихоб кун:</p>
+      <div id="options"></div>
+      <p id="feedback"></p>
+    </div>`;
+
+  const optionsBox=document.getElementById("options");
+
+  options.forEach(option=>{
+    const button=document.createElement("button");
+    button.className="option";
+    button.textContent=option[1];
+    button.onclick=()=>{
+      if(button.disabled)return;
+      optionsBox.querySelectorAll("button").forEach(b=>b.disabled=true);
+
+      if(option[0]===current[0]){
+        button.classList.add("correct");
+        document.getElementById("feedback").textContent="✅ Офарин! Ҷавоби дуруст.";
+        quizScore++;
+        state.points[currentLang]=getPoints()+10;
+        state.correct[currentLang]=getCorrect()+1;
+      }else{
+        button.classList.add("wrong");
+        document.getElementById("feedback").textContent="❌ Ҷавоби дуруст: "+current[1];
+        optionsBox.querySelectorAll("button").forEach(b=>{
+          if(b.textContent===current[1])b.classList.add("correct");
+        });
+      }
+
+      save();
+      updateAll();
+
+      const next=document.createElement("button");
+      next.textContent="Саволи навбатӣ ➜";
+      next.style.marginTop="12px";
+      next.onclick=()=>{
+        quizIndex++;
+        showQuestion();
+      };
+      optionsBox.appendChild(next);
+    };
+    optionsBox.appendChild(button);
+  });
+}
+
+function renderProgress(){
+  const learned=getLearned().length;
+  const percent=Math.min(100,learned/GOAL*100);
+  document.getElementById("progressLanguage").textContent=languages[currentLang];
+  document.getElementById("progressBar").style.width=percent+"%";
+  document.getElementById("progressText").textContent=learned+" / "+GOAL+" калима";
+  document.getElementById("progressLearned").textContent=learned;
+  document.getElementById("progressPoints").textContent=getPoints();
+  document.getElementById("progressQuiz").textContent=getCorrect();
+}
+
+function checkTeacher(){
+  const answer=document.getElementById("teacherAnswer").value.trim().toLowerCase();
+  const expected={
+    en:["i learn a language","i am learning a language"],
+    ru:["я изучаю язык","я учу язык"],
+    tj:["ман забон меомӯзам","ман забон меомузам"],
+    de:["ich lerne eine sprache"],
+    fr:["j'apprends une langue","je apprends une langue"],
+    es:["aprendo un idioma","estoy aprendiendo un idioma"]
+  };
+
+  const result=document.getElementById("teacherResult");
+  if(!answer){
+    result.textContent="Аввал ҷавобатро навис.";
+    return;
+  }
+
+  if(expected[currentLang].includes(answer)){
+    result.textContent="✅ Офарин! Ҷавоб дуруст аст.";
+    state.points[currentLang]=getPoints()+5;
+    save();
+    updateAll();
+  }else{
+    result.textContent="ℹ️ Ҷавоби намунавӣ: "+expected[currentLang][0];
+  }
+}
+
+function updateAll(){
+  const learned=getLearned().length;
+  const favorites=getFavorites().length;
+  const points=getPoints();
+  const percent=Math.min(100,learned/GOAL*100);
+
+  document.getElementById("totalLearned").textContent=learned;
+  document.getElementById("points").textContent=points;
+  document.getElementById("favoritesCount").textContent=favorites;
+  document.getElementById("homeBar").style.width=percent+"%";
+  document.getElementById("homeProgress").textContent=learned+" / "+GOAL+" калима";
+  renderProgress();
+}
+
+function init(){
+  updateAll();
+  renderWords();
+}
+
+init();
 </script>
+
 </body>
 </html>
