@@ -3,141 +3,251 @@
 <html lang="tg">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#101b3c">
-<title>Language Master PRO</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#07110d">
+<title>Football Universe PRO</title>
 
 <style>
-*{box-sizing:border-box}
-:root{
-  --bg:#0b1024;
-  --panel:#151e3d;
-  --panel2:#1d2a50;
-  --text:#f5f7ff;
-  --muted:#aab5d3;
-  --accent:#7c5cff;
-  --accent2:#20c9a6;
-  --border:#2a385f;
+:root {
+  --bg:#07110d;
+  --card:#101d17;
+  --card2:#17271e;
+  --green:#a3ff55;
+  --text:#f2f7f3;
+  --muted:#91a397;
+  --border:#294033;
+  --red:#ff555f;
 }
-body{
+
+* { box-sizing:border-box; }
+
+body {
   margin:0;
-  background:linear-gradient(135deg,#0b1024,#121b3c);
+  background:radial-gradient(ellipse at top,#183b26,transparent 45%),var(--bg);
   color:var(--text);
   font-family:Arial,sans-serif;
 }
-header{
-  padding:25px 16px;
-  text-align:center;
-  background:linear-gradient(120deg,#392a8c,#176b9d);
+
+header {
+  background:#09140fee;
+  border-bottom:1px solid var(--border);
+  position:sticky;
+  top:0;
+  z-index:10;
+  backdrop-filter:blur(12px);
 }
-header h1{margin:0;font-size:28px}
-header p{color:#e0e8ff;margin:9px 0 0}
-.container{max-width:1100px;margin:auto;padding:16px}
-.panel{
-  background:var(--panel);
-  border:1px solid var(--border);
-  border-radius:17px;
+
+.container {
+  max-width:1100px;
+  margin:auto;
   padding:16px;
-  margin-bottom:16px;
 }
-h2{font-size:19px;margin-top:0}
-select,input{
-  width:100%;
-  padding:13px;
-  border-radius:10px;
-  border:1px solid var(--border);
-  background:#0e1732;
-  color:white;
-  font-size:15px;
-  outline:none;
-}
-button{
-  border:0;
-  padding:12px 15px;
-  border-radius:10px;
-  background:var(--accent);
-  color:white;
-  font-weight:bold;
-  cursor:pointer;
-}
-button:active{transform:scale(.97)}
-button.secondary{background:#29385f}
-button.green{background:#138e76}
-button.red{background:#b63d5a}
-nav{
-  display:grid;
-  grid-template-columns:repeat(3,1fr);
-  gap:8px;
-  margin-bottom:16px;
-}
-nav button{background:#202d50;font-size:13px}
-nav button.active{background:var(--accent)}
-.section{display:none}
-.section.active{display:block}
-.stats{
-  display:grid;
-  grid-template-columns:repeat(3,1fr);
-  gap:10px;
-}
-.stat{
-  background:var(--panel2);
-  padding:14px 8px;
-  border-radius:13px;
-  text-align:center;
-}
-.stat strong{display:block;font-size:23px;color:#9f8cff}
-.stat span{font-size:12px;color:var(--muted)}
-.word{
-  background:var(--panel2);
-  border:1px solid var(--border);
-  border-radius:13px;
-  padding:14px;
-  margin:10px 0;
-}
-.word-top{
+
+.top {
   display:flex;
+  align-items:center;
   justify-content:space-between;
   gap:10px;
-  align-items:center;
 }
-.word h3{margin:0;font-size:18px}
-.translation{color:#a9c7ff;margin:8px 0}
-.example{color:var(--muted);font-size:13px}
-.actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:10px}
-.actions button{font-size:12px;padding:9px 11px}
-.progress{
-  background:#0b1430;
-  height:13px;
-  border-radius:20px;
-  overflow:hidden;
-  margin:12px 0;
+
+.brand {
+  font-size:19px;
+  font-weight:900;
+  color:var(--green);
 }
-.progress div{
-  height:100%;
-  width:0;
-  background:linear-gradient(90deg,#7c5cff,#20c9a6);
-}
-.small{color:var(--muted);font-size:13px}
-.question{
-  background:var(--panel2);
-  padding:17px;
-  border-radius:13px;
-  margin:12px 0;
-}
-.option{
+
+.brand small {
   display:block;
-  width:100%;
-  margin:8px 0;
-  text-align:left;
-  background:#30416e;
+  font-size:10px;
+  color:var(--muted);
+  letter-spacing:2px;
 }
-.option.correct{background:#138e76}
-.option.wrong{background:#b63d5a}
-footer{text-align:center;padding:22px;color:var(--muted);font-size:12px}
-@media(min-width:700px){
-  nav{grid-template-columns:repeat(6,1fr)}
-  #wordList{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-  .word{margin:0}
+
+.live-dot {
+  color:var(--red);
+  font-size:12px;
+  font-weight:bold;
+}
+
+nav {
+  display:flex;
+  gap:8px;
+  overflow:auto;
+  margin-top:16px;
+}
+
+button {
+  cursor:pointer;
+  border:1px solid var(--border);
+  background:var(--card);
+  color:var(--text);
+  padding:11px 15px;
+  border-radius:10px;
+  font-weight:bold;
+}
+
+button.active,button:hover {
+  background:var(--green);
+  color:#07110d;
+}
+
+.hero {
+  padding:35px 0 20px;
+}
+
+.hero h1 {
+  font-size:clamp(30px,6vw,48px);
+  margin:8px 0;
+}
+
+.hero h1 span { color:var(--green); }
+
+.hero p { color:var(--muted); }
+
+.stats {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:10px;
+  margin:20px 0;
+}
+
+.stat,.match {
+  background:linear-gradient(145deg,var(--card2),var(--card));
+  border:1px solid var(--border);
+  border-radius:15px;
+}
+
+.stat { padding:15px; }
+
+.stat strong {
+  display:block;
+  font-size:23px;
+  color:var(--green);
+}
+
+.stat span {
+  font-size:12px;
+  color:var(--muted);
+}
+
+.toolbar {
+  display:flex;
+  flex-wrap:wrap;
+  gap:9px;
+  margin:20px 0;
+}
+
+input,select {
+  background:var(--card);
+  color:var(--text);
+  border:1px solid var(--border);
+  padding:12px;
+  border-radius:10px;
+  outline:none;
+}
+
+input { flex:1; min-width:160px; }
+
+.matches {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:12px;
+}
+
+.match { padding:16px; }
+
+.match-top {
+  display:flex;
+  justify-content:space-between;
+  gap:8px;
+  font-size:11px;
+  color:var(--muted);
+}
+
+.status {
+  color:var(--green);
+  font-weight:bold;
+}
+
+.status.live { color:var(--red); }
+
+.teams {
+  display:grid;
+  grid-template-columns:1fr auto 1fr;
+  align-items:center;
+  gap:10px;
+  padding:20px 0;
+}
+
+.team {
+  text-align:center;
+  font-size:13px;
+  font-weight:bold;
+  overflow-wrap:anywhere;
+}
+
+.team img {
+  width:40px;
+  height:40px;
+  object-fit:contain;
+  display:block;
+  margin:0 auto 8px;
+}
+
+.logo {
+  width:40px;
+  height:40px;
+  border-radius:50%;
+  background:#25442f;
+  display:grid;
+  place-items:center;
+  margin:0 auto 8px;
+}
+
+.score {
+  font-size:25px;
+  font-weight:900;
+  white-space:nowrap;
+}
+
+.bottom {
+  border-top:1px solid var(--border);
+  padding-top:10px;
+  display:flex;
+  justify-content:space-between;
+  color:var(--muted);
+  font-size:11px;
+  gap:8px;
+}
+
+.empty {
+  background:var(--card);
+  border:1px dashed var(--border);
+  border-radius:14px;
+  padding:25px;
+  text-align:center;
+  color:var(--muted);
+}
+
+.loading {
+  padding:30px;
+  text-align:center;
+  color:var(--muted);
+}
+
+footer {
+  text-align:center;
+  padding:35px 10px;
+  color:var(--muted);
+  font-size:12px;
+}
+
+@media(max-width:650px) {
+  .matches { grid-template-columns:1fr; }
+  .container { padding:13px; }
+  .stats { gap:7px; }
+  .stat { padding:11px; }
+  .stat strong { font-size:19px; }
 }
 </style>
 </head>
@@ -145,632 +255,401 @@ footer{text-align:center;padding:22px;color:var(--muted);font-size:12px}
 <body>
 
 <header>
-  <h1>🌍 Language Master PRO</h1>
-  <p>Забон омӯз, калима ёд гир, муваффақ шав!</p>
-</header>
-
 <div class="container">
 
-<div class="panel">
-  <h2>🌐 Интихоби забон</h2>
-  <select id="language">
-    <option value="en">🇬🇧 English</option>
-    <option value="ru">🇷🇺 Русский</option>
-    <option value="tj">🇹🇯 Тоҷикӣ</option>
-    <option value="de">🇩🇪 Deutsch</option>
-    <option value="fr">🇫🇷 Français</option>
-    <option value="es">🇪🇸 Español</option>
-  </select>
+<div class="top">
+  <div class="brand">
+    ⚽ FOOTBALL UNIVERSE
+    <small>PRO • LIVE SCORES</small>
+  </div>
+  <div class="live-dot">● LIVE CENTER</div>
 </div>
 
-<nav>
-  <button class="active" data-tab="home">🏠 Асосӣ</button>
-  <button data-tab="dictionary">📚 Луғат</button>
-  <button data-tab="quiz">🧠 Тест</button>
-  <button data-tab="favorites">⭐ Дӯстдошта</button>
-  <button data-tab="progress">📊 Пешрафт</button>
-  <button data-tab="teacher">🎓 Омӯзгор</button>
+<nav id="nav">
+  <button class="active" data-tab="all">⚽ Ҳама</button>
+  <button data-tab="live">🔴 LIVE</button>
+  <button data-tab="upcoming">📅 Пешистода</button>
+  <button data-tab="finished">🏁 Анҷомёфта</button>
+  <button data-tab="leagues">🏆 Лигаҳо</button>
 </nav>
 
-<section id="home" class="section active">
-  <div class="panel">
-    <h2>👋 Хуш омадӣ!</h2>
-    <p>Ҳар рӯз калимаҳои нав омӯз ва дониши худро зиёд кун.</p>
-    <div class="stats">
-      <div class="stat"><strong id="totalLearned">0</strong><span>Калимаҳои омӯхта</span></div>
-      <div class="stat"><strong id="points">0</strong><span>Холҳо</span></div>
-      <div class="stat"><strong id="favoritesCount">0</strong><span>Дӯстдоштаҳо</span></div>
-    </div>
+</div>
+</header>
+
+<main class="container">
+
+<section class="hero">
+  <div style="color:var(--green);font-weight:bold;letter-spacing:2px;font-size:11px">
+    THE WORLD OF FOOTBALL
   </div>
 
-  <div class="panel">
-    <h2>🎯 Ҳадафи омӯзиш</h2>
-    <p>Ҳадаф: 10 000 калима дар ҳар забон</p>
-    <div class="progress"><div id="homeBar"></div></div>
-    <p class="small" id="homeProgress">0 / 10000 калима</p>
-    <button onclick="showTab('dictionary')">📚 Оғози омӯзиш</button>
+  <h1>Футболро <span>зинда</span> бин!</h1>
+
+  <p>
+    Натиҷаҳои воқеӣ, бозиҳои зинда ва лигаҳои машҳури ҷаҳон.
+  </p>
+</section>
+
+<section class="stats">
+  <div class="stat">
+    <strong id="total">0</strong>
+    <span>Ҳамаи бозиҳо</span>
+  </div>
+
+  <div class="stat">
+    <strong id="liveTotal">0</strong>
+    <span>Бозиҳои LIVE</span>
+  </div>
+
+  <div class="stat">
+    <strong id="updated">--:--</strong>
+    <span>Навсозӣ</span>
   </div>
 </section>
 
-<section id="dictionary" class="section">
-  <div class="panel">
-    <h2>📚 Луғати калимаҳо</h2>
-    <input id="search" placeholder="🔎 Ҷустуҷӯи калима..." oninput="renderWords()">
-    <br><br>
-    <select id="category" onchange="renderWords()">
-      <option value="all">Ҳамаи гурӯҳҳо</option>
-      <option value="daily">Ҳаррӯза</option>
-      <option value="people">Одамон</option>
-      <option value="food">Ғизо</option>
-      <option value="nature">Табиат</option>
-      <option value="school">Мактаб</option>
-      <option value="travel">Сафар</option>
-    </select>
-  </div>
-  <div id="wordList"></div>
-  <p id="emptyWords" class="small" style="display:none;text-align:center">Калима ёфт нашуд.</p>
-</section>
+<div class="toolbar">
+  <input id="search" placeholder="🔎 Ҷустуҷӯи даста...">
 
-<section id="quiz" class="section">
-  <div class="panel">
-    <h2>🧠 Санҷиши дониш</h2>
-    <p class="small">Ҷавоби дурустро интихоб кун. Барои ҳар ҷавоби дуруст 10 хол мегирӣ.</p>
-    <div id="quizArea">
-      <button onclick="startQuiz()">▶️ Оғози тест</button>
-    </div>
-  </div>
-</section>
+  <select id="date">
+    <option value="today">Имрӯз</option>
+    <option value="yesterday">Дирӯз</option>
+    <option value="tomorrow">Пагоҳ</option>
+  </select>
 
-<section id="favorites" class="section">
-  <div class="panel">
-    <h2>⭐ Калимаҳои дӯстдошта</h2>
-    <div id="favoriteList"></div>
-  </div>
-</section>
-
-<section id="progress" class="section">
-  <div class="panel">
-    <h2>📊 Пешрафти омӯзиш</h2>
-    <h3 id="progressLanguage">English</h3>
-    <div class="progress"><div id="progressBar"></div></div>
-    <p id="progressText">0 / 10000</p>
-    <div class="stats">
-      <div class="stat"><strong id="progressLearned">0</strong><span>Омӯхта</span></div>
-      <div class="stat"><strong id="progressPoints">0</strong><span>Холҳо</span></div>
-      <div class="stat"><strong id="progressQuiz">0</strong><span>Ҷавобҳои дуруст</span></div>
-    </div>
-    <p class="small">Пешрафт барои ҳар забон алоҳида нигоҳ дошта мешавад.</p>
-  </div>
-</section>
-
-<section id="teacher" class="section">
-  <div class="panel">
-    <h2>🎓 Омӯзгори забон</h2>
-    <p>Ин бахш барои машқи ҷумлаҳо ва омӯзиши мустақил аст.</p>
-    <p class="small">Ин версия ҳоло ба сервери зеҳни сунъӣ пайваст нест.</p>
-    <div class="question">
-      <h3>✍️ Машқи имрӯз</h3>
-      <p id="teacherTask">Ҷумлаи «Ман забон меомӯзам»-ро ба забони интихобшуда навис.</p>
-      <textarea id="teacherAnswer" rows="3" placeholder="Ҷавоби худро навис..." style="width:100%;padding:12px;border-radius:10px;background:#0e1732;color:white;border:1px solid #2a385f"></textarea>
-      <br><br>
-      <button onclick="checkTeacher()">Санҷидани ҷавоб</button>
-      <p id="teacherResult"></p>
-    </div>
-  </div>
-</section>
-
+  <button id="refresh">↻ Навсозӣ</button>
 </div>
 
+<div style="display:flex;justify-content:space-between;align-items:center;margin:20px 0 12px">
+  <h2 id="heading" style="font-size:19px">Бозиҳои футбол</h2>
+  <span style="font-size:11px;color:var(--muted)">ESPN DATA</span>
+</div>
+
+<div id="content">
+  <div class="loading">Натиҷаҳо бор шуда истодаанд...</div>
+</div>
+
+<div style="margin-top:18px;color:var(--muted);font-size:12px;line-height:1.7">
+  ℹ️ Маълумот аз ESPN гирифта мешавад. Навсозӣ ҳар 60 сония.
+  Дастрасии натиҷаҳо аз интернет ва хидмати манбаъ вобаста аст.
+  LIVE SCORES пахши видеоии мустақим нест.
+</div>
+
+</main>
+
 <footer>
-  Language Master PRO © 2026<br>
-  Омӯзиш — калиди муваффақият! 🌟
+  ⚽ FOOTBALL UNIVERSE PRO<br>
+  Made for football fans
 </footer>
 
 <script>
-const GOAL = 10000;
 
-const languages = {
-  en:"English",
-  ru:"Русский",
-  tj:"Тоҷикӣ",
-  de:"Deutsch",
-  fr:"Français",
-  es:"Español"
-};
+const $ = id => document.getElementById(id);
 
-const dictionary = {
-en:[
-["Hello","Салом","daily","Hello, my friend."],
-["Goodbye","Хайр","daily","Goodbye, see you tomorrow."],
-["Thank you","Ташаккур","daily","Thank you very much."],
-["Please","Лутфан","daily","Please help me."],
-["Yes","Ҳа","daily","Yes, I understand."],
-["No","Не","daily","No, thank you."],
-["Friend","Дӯст","people","He is my friend."],
-["Family","Оила","people","My family is happy."],
-["Mother","Модар","people","My mother is kind."],
-["Father","Падар","people","My father is strong."],
-["Brother","Бародар","people","My brother is young."],
-["Sister","Хоҳар","people","My sister is smart."],
-["Water","Об","food","I drink water."],
-["Bread","Нон","food","I eat bread."],
-["Apple","Себ","food","This apple is red."],
-["Milk","Шир","food","Milk is good."],
-["Food","Хӯрок","food","The food is delicious."],
-["School","Мактаб","school","I go to school."],
-["Teacher","Муаллим","school","My teacher is kind."],
-["Student","Хонанда","school","I am a student."],
-["Book","Китоб","school","This is my book."],
-["Pen","Қалам","school","I have a pen."],
-["Sun","Офтоб","nature","The sun is bright."],
-["Moon","Моҳ","nature","The moon is beautiful."],
-["Tree","Дарахт","nature","The tree is tall."],
-["Flower","Гул","nature","This flower is beautiful."],
-["Mountain","Кӯҳ","nature","The mountain is high."],
-["Car","Мошин","travel","The car is fast."],
-["Road","Роҳ","travel","The road is long."],
-["City","Шаҳр","travel","This city is beautiful."],
-["Airport","Фурудгоҳ","travel","We are at the airport."]
-],
-ru:[
-["Привет","Салом","daily","Привет, мой друг."],
-["Пока","Хайр","daily","Пока, до завтра."],
-["Спасибо","Ташаккур","daily","Большое спасибо."],
-["Пожалуйста","Лутфан","daily","Помогите, пожалуйста."],
-["Да","Ҳа","daily","Да, я понимаю."],
-["Нет","Не","daily","Нет, спасибо."],
-["Друг","Дӯст","people","Он мой друг."],
-["Семья","Оила","people","Моя семья счастлива."],
-["Мама","Модар","people","Моя мама добрая."],
-["Папа","Падар","people","Мой папа сильный."],
-["Брат","Бародар","people","Мой брат молодой."],
-["Сестра","Хоҳар","people","Моя сестра умная."],
-["Вода","Об","food","Я пью воду."],
-["Хлеб","Нон","food","Я ем хлеб."],
-["Яблоко","Себ","food","Это красное яблоко."],
-["Молоко","Шир","food","Молоко полезное."],
-["Еда","Хӯрок","food","Еда вкусная."],
-["Школа","Мактаб","school","Я иду в школу."],
-["Учитель","Муаллим","school","Мой учитель добрый."],
-["Ученик","Хонанда","school","Я ученик."],
-["Книга","Китоб","school","Это моя книга."],
-["Ручка","Қалам","school","У меня есть ручка."],
-["Солнце","Офтоб","nature","Солнце яркое."],
-["Луна","Моҳ","nature","Луна красивая."],
-["Дерево","Дарахт","nature","Дерево высокое."],
-["Цветок","Гул","nature","Этот цветок красивый."],
-["Гора","Кӯҳ","nature","Гора высокая."],
-["Машина","Мошин","travel","Машина быстрая."],
-["Дорога","Роҳ","travel","Дорога длинная."],
-["Город","Шаҳр","travel","Этот город красивый."],
-["Аэропорт","Фурудгоҳ","travel","Мы в аэропорту."]
-],
-tj:[
-["Салом","Hello","daily","Салом, дӯсти ман."],
-["Хайр","Goodbye","daily","Хайр, то пагоҳ."],
-["Ташаккур","Thank you","daily","Ташаккури зиёд."],
-["Лутфан","Please","daily","Лутфан ба ман ёрӣ деҳ."],
-["Ҳа","Yes","daily","Ҳа, ман мефаҳмам."],
-["Не","No","daily","Не, ташаккур."],
-["Дӯст","Friend","people","Ӯ дӯсти ман аст."],
-["Оила","Family","people","Оилаи ман хушбахт аст."],
-["Модар","Mother","people","Модари ман меҳрубон аст."],
-["Падар","Father","people","Падари ман қавӣ аст."],
-["Бародар","Brother","people","Бародари ман ҷавон аст."],
-["Хоҳар","Sister","people","Хоҳари ман доно аст."],
-["Об","Water","food","Ман об менӯшам."],
-["Нон","Bread","food","Ман нон мехӯрам."],
-["Себ","Apple","food","Ин себ сурх аст."],
-["Шир","Milk","food","Шир фоиданок аст."],
-["Хӯрок","Food","food","Хӯрок болаззат аст."],
-["Мактаб","School","school","Ман ба мактаб меравам."],
-["Муаллим","Teacher","school","Муаллими ман хуб аст."],
-["Хонанда","Student","school","Ман хонанда ҳастам."],
-["Китоб","Book","school","Ин китоби ман аст."],
-["Қалам","Pen","school","Ман қалам дорам."],
-["Офтоб","Sun","nature","Офтоб равшан аст."],
-["Моҳ","Moon","nature","Моҳ зебо аст."],
-["Дарахт","Tree","nature","Дарахт баланд аст."],
-["Гул","Flower","nature","Ин гул зебо аст."],
-["Кӯҳ","Mountain","nature","Кӯҳ баланд аст."],
-["Мошин","Car","travel","Мошин тез аст."],
-["Роҳ","Road","travel","Роҳ дароз аст."],
-["Шаҳр","City","travel","Ин шаҳр зебо аст."],
-["Фурудгоҳ","Airport","travel","Мо дар фурудгоҳ ҳастем."]
-],
-de:[
-["Hallo","Салом","daily","Hallo, mein Freund."],
-["Tschüss","Хайр","daily","Tschüss, bis morgen."],
-["Danke","Ташаккур","daily","Vielen Dank."],
-["Bitte","Лутфан","daily","Bitte hilf mir."],
-["Ja","Ҳа","daily","Ja, ich verstehe."],
-["Nein","Не","daily","Nein, danke."],
-["Freund","Дӯст","people","Er ist mein Freund."],
-["Familie","Оила","people","Meine Familie ist glücklich."],
-["Mutter","Модар","people","Meine Mutter ist nett."],
-["Vater","Падар","people","Mein Vater ist stark."],
-["Bruder","Бародар","people","Mein Bruder ist jung."],
-["Schwester","Хоҳар","people","Meine Schwester ist klug."],
-["Wasser","Об","food","Ich trinke Wasser."],
-["Brot","Нон","food","Ich esse Brot."],
-["Apfel","Себ","food","Der Apfel ist rot."],
-["Milch","Шир","food","Milch ist gut."],
-["Essen","Хӯрок","food","Das Essen ist lecker."],
-["Schule","Мактаб","school","Ich gehe zur Schule."],
-["Lehrer","Муаллим","school","Mein Lehrer ist nett."],
-["Schüler","Хонанда","school","Ich bin Schüler."],
-["Buch","Китоб","school","Das ist mein Buch."],
-["Stift","Қалам","school","Ich habe einen Stift."],
-["Sonne","Офтоб","nature","Die Sonne scheint."],
-["Mond","Моҳ","nature","Der Mond ist schön."],
-["Baum","Дарахт","nature","Der Baum ist hoch."],
-["Blume","Гул","nature","Die Blume ist schön."],
-["Berg","Кӯҳ","nature","Der Berg ist hoch."],
-["Auto","Мошин","travel","Das Auto ist schnell."],
-["Straße","Роҳ","travel","Die Straße ist lang."],
-["Stadt","Шаҳр","travel","Die Stadt ist schön."],
-["Flughafen","Фурудгоҳ","travel","Wir sind am Flughafen."]
-],
-fr:[
-["Bonjour","Салом","daily","Bonjour, mon ami."],
-["Au revoir","Хайр","daily","Au revoir, à demain."],
-["Merci","Ташаккур","daily","Merci beaucoup."],
-["S'il vous plaît","Лутфан","daily","Aidez-moi, s'il vous plaît."],
-["Oui","Ҳа","daily","Oui, je comprends."],
-["Non","Не","daily","Non, merci."],
-["Ami","Дӯст","people","Il est mon ami."],
-["Famille","Оила","people","Ma famille est heureuse."],
-["Mère","Модар","people","Ma mère est gentille."],
-["Père","Падар","people","Mon père est fort."],
-["Frère","Бародар","people","Mon frère est jeune."],
-["Sœur","Хоҳар","people","Ma sœur est intelligente."],
-["Eau","Об","food","Je bois de l'eau."],
-["Pain","Нон","food","Je mange du pain."],
-["Pomme","Себ","food","Cette pomme est rouge."],
-["Lait","Шир","food","Le lait est bon."],
-["Nourriture","Хӯрок","food","La nourriture est délicieuse."],
-["École","Мактаб","school","Je vais à l'école."],
-["Professeur","Муаллим","school","Mon professeur est gentil."],
-["Élève","Хонанда","school","Je suis élève."],
-["Livre","Китоб","school","C'est mon livre."],
-["Stylo","Қалам","school","J'ai un stylo."],
-["Soleil","Офтоб","nature","Le soleil brille."],
-["Lune","Моҳ","nature","La lune est belle."],
-["Arbre","Дарахт","nature","L'arbre est grand."],
-["Fleur","Гул","nature","Cette fleur est belle."],
-["Montagne","Кӯҳ","nature","La montagne est haute."],
-["Voiture","Мошин","travel","La voiture est rapide."],
-["Route","Роҳ","travel","La route est longue."],
-["Ville","Шаҳр","travel","Cette ville est belle."],
-["Aéroport","Фурудгоҳ","travel","Nous sommes à l'aéroport."]
-],
-es:[
-["Hola","Салом","daily","Hola, mi amigo."],
-["Adiós","Хайр","daily","Adiós, hasta mañana."],
-["Gracias","Ташаккур","daily","Muchas gracias."],
-["Por favor","Лутфан","daily","Ayúdame, por favor."],
-["Sí","Ҳа","daily","Sí, entiendo."],
-["No","Не","daily","No, gracias."],
-["Amigo","Дӯст","people","Él es mi amigo."],
-["Familia","Оила","people","Mi familia es feliz."],
-["Madre","Модар","people","Mi madre es amable."],
-["Padre","Падар","people","Mi padre es fuerte."],
-["Hermano","Бародар","people","Mi hermano es joven."],
-["Hermana","Хоҳар","people","Mi hermana es inteligente."],
-["Agua","Об","food","Bebo agua."],
-["Pan","Нон","food","Como pan."],
-["Manzana","Себ","food","Esta manzana es roja."],
-["Leche","Шир","food","La leche es buena."],
-["Comida","Хӯрок","food","La comida es deliciosa."],
-["Escuela","Мактаб","school","Voy a la escuela."],
-["Profesor","Муаллим","school","Mi profesor es amable."],
-["Estudiante","Хонанда","school","Soy estudiante."],
-["Libro","Китоб","school","Este es mi libro."],
-["Bolígrafo","Қалам","school","Tengo un bolígrafo."],
-["Sol","Офтоб","nature","El sol brilla."],
-["Luna","Моҳ","nature","La luna es hermosa."],
-["Árbol","Дарахт","nature","El árbol es alto."],
-["Flor","Гул","nature","Esta flor es bonita."],
-["Montaña","Кӯҳ","nature","La montaña es alta."],
-["Coche","Мошин","travel","El coche es rápido."],
-["Camino","Роҳ","travel","El camino es largo."],
-["Ciudad","Шаҳр","travel","Esta ciudad es hermosa."],
-["Aeropuerto","Фурудгоҳ","travel","Estamos en el aeropuerto."]
-]
-};
+let games = [];
+let activeTab = "all";
 
-const state = JSON.parse(localStorage.getItem("lmpro") || "{}");
+const leagues = [
+  {id:"eng.1",name:"Premier League"},
+  {id:"esp.1",name:"La Liga"},
+  {id:"uefa.champions",name:"Champions League"},
+  {id:"ita.1",name:"Serie A"},
+  {id:"ger.1",name:"Bundesliga"},
+  {id:"fra.1",name:"Ligue 1"},
+  {id:"uefa.europa",name:"Europa League"}
+];
 
-if(!state.points) state.points={};
-if(!state.learned) state.learned={};
-if(!state.favorites) state.favorites={};
-if(!state.correct) state.correct={};
+function localDate(offset=0) {
+  const d = new Date();
+  d.setDate(d.getDate()+offset);
 
-let currentLang="en";
-let quizWords=[];
-let quizIndex=0;
-let quizScore=0;
+  const y = d.getFullYear();
+  const m = String(d.getMonth()+1).padStart(2,"0");
+  const day = String(d.getDate()).padStart(2,"0");
 
-function save(){
-  localStorage.setItem("lmpro",JSON.stringify(state));
+  return `${y}${m}${day}`;
 }
 
-function getData(obj){
-  if(!obj[currentLang]) obj[currentLang]=[];
-  return obj[currentLang];
+function selectedDate() {
+  const value = $("date").value;
+
+  if(value==="yesterday") return localDate(-1);
+  if(value==="tomorrow") return localDate(1);
+
+  return localDate(0);
 }
 
-function getPoints(){return state.points[currentLang]||0}
-function getLearned(){return getData(state.learned)}
-function getFavorites(){return getData(state.favorites)}
-function getCorrect(){return state.correct[currentLang]||0}
-
-function showTab(id){
-  document.querySelectorAll(".section").forEach(s=>s.classList.remove("active"));
-  document.querySelectorAll("nav button").forEach(b=>b.classList.remove("active"));
-  document.getElementById(id).classList.add("active");
-  const button=document.querySelector('[data-tab="'+id+'"]');
-  if(button)button.classList.add("active");
-
-  if(id==="dictionary")renderWords();
-  if(id==="favorites")renderFavorites();
-  if(id==="progress")renderProgress();
+function endpoint(league,date) {
+  return `https://site.api.espn.com/apis/site/v2/sports/soccer/${league}/scoreboard?dates=${date}`;
 }
 
-document.querySelectorAll("nav button").forEach(button=>{
-  button.addEventListener("click",()=>showTab(button.dataset.tab));
-});
+function parseEvent(event,leagueName) {
 
-document.getElementById("language").addEventListener("change",e=>{
-  currentLang=e.target.value;
-  updateAll();
-});
+  const competition = event.competitions?.[0];
+  const competitors = competition?.competitors || [];
 
-function speak(word){
-  if(!("speechSynthesis" in window)){
-    alert("Овоз дар ин браузер дастгирӣ намешавад.");
-    return;
-  }
-  speechSynthesis.cancel();
-  const utterance=new SpeechSynthesisUtterance(word);
-  const voices={
-    en:"en-US",ru:"ru-RU",tj:"tg-TJ",
-    de:"de-DE",fr:"fr-FR",es:"es-ES"
+  const home = competitors.find(x=>x.homeAway==="home") || competitors[0] || {};
+  const away = competitors.find(x=>x.homeAway==="away") || competitors[1] || {};
+
+  const state = event.status?.type?.state || "pre";
+
+  return {
+    id:event.id,
+    league:leagueName,
+    home:home.team?.displayName || "Home",
+    away:away.team?.displayName || "Away",
+    homeLogo:home.team?.logo || "",
+    awayLogo:away.team?.logo || "",
+    homeScore:home.score ?? "-",
+    awayScore:away.score ?? "-",
+    state:state,
+    detail:event.status?.type?.shortDetail || "Дар пеш",
+    date:event.date
   };
-  utterance.lang=voices[currentLang];
-  speechSynthesis.speak(utterance);
 }
 
-function escapeHTML(value){
-  return String(value).replace(/[&<>"']/g,char=>({
-    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
-  }[char]));
-}
+async function getLeague(league,date) {
 
-function renderWords(){
-  const query=document.getElementById("search").value.toLowerCase().trim();
-  const category=document.getElementById("category").value;
-  const list=document.getElementById("wordList");
-  list.innerHTML="";
+  const response = await fetch(endpoint(league.id,date));
 
-  const words=dictionary[currentLang].filter(w=>{
-    const matches=(w[0]+" "+w[1]).toLowerCase().includes(query);
-    return matches&&(category==="all"||w[2]===category);
-  });
-
-  document.getElementById("emptyWords").style.display=words.length?"none":"block";
-
-  words.forEach((word)=>{
-    const learned=getLearned().includes(word[0]);
-    const favorite=getFavorites().includes(word[0]);
-
-    const card=document.createElement("div");
-    card.className="word";
-    card.innerHTML=`
-      <div class="word-top">
-        <h3>${escapeHTML(word[0])}</h3>
-        <span>${learned?"✅":"📖"}</span>
-      </div>
-      <div class="translation">${escapeHTML(word[1])}</div>
-      <div class="example">${escapeHTML(word[3])}</div>
-      <div class="actions">
-        <button class="green" data-action="learn">${learned?"Омӯхта шуд":"Омӯхтам"}</button>
-        <button class="secondary" data-action="speak">🔊 Гӯш кардан</button>
-        <button class="secondary" data-action="favorite">${favorite?"★":"☆"} Дӯстдошта</button>
-      </div>`;
-
-    card.querySelector('[data-action="learn"]').onclick=()=>toggleLearned(word[0]);
-    card.querySelector('[data-action="speak"]').onclick=()=>speak(word[0]);
-    card.querySelector('[data-action="favorite"]').onclick=()=>toggleFavorite(word[0]);
-    list.appendChild(card);
-  });
-}
-
-function toggleLearned(word){
-  const learned=getLearned();
-  if(learned.includes(word)){
-    alert("Ин калима аллакай омӯхта шудааст.");
-    return;
-  }
-  learned.push(word);
-  state.points[currentLang]=getPoints()+2;
-  save();
-  updateAll();
-  renderWords();
-}
-
-function toggleFavorite(word){
-  const favorites=getFavorites();
-  const index=favorites.indexOf(word);
-  if(index>=0)favorites.splice(index,1);
-  else favorites.push(word);
-  save();
-  updateAll();
-  renderWords();
-}
-
-function renderFavorites(){
-  const list=document.getElementById("favoriteList");
-  list.innerHTML="";
-  const favorites=getFavorites();
-
-  if(!favorites.length){
-    list.innerHTML='<p class="small">Ҳоло калимаи дӯстдошта надорӣ.</p>';
-    return;
+  if(!response.ok) {
+    throw new Error("API unavailable");
   }
 
-  favorites.forEach(word=>{
-    const data=dictionary[currentLang].find(w=>w[0]===word);
-    if(!data)return;
+  const data = await response.json();
 
-    const card=document.createElement("div");
-    card.className="word";
-    card.innerHTML=`
-      <h3>${escapeHTML(data[0])}</h3>
-      <p class="translation">${escapeHTML(data[1])}</p>
-      <div class="actions">
-        <button class="secondary">🔊 Гӯш кардан</button>
-        <button class="red">Хориҷ кардан</button>
-      </div>`;
-    card.querySelectorAll("button")[0].onclick=()=>speak(data[0]);
-    card.querySelectorAll("button")[1].onclick=()=>toggleFavorite(data[0]);
-    list.appendChild(card);
-  });
+  return (data.events || []).map(event =>
+    parseEvent(event,league.name)
+  );
 }
 
-function startQuiz(){
-  quizWords=[...dictionary[currentLang]].sort(()=>Math.random()-.5).slice(0,10);
-  quizIndex=0;
-  quizScore=0;
-  showQuestion();
-}
+async function loadGames() {
 
-function showQuestion(){
-  const area=document.getElementById("quizArea");
+  const button = $("refresh");
+  button.disabled = true;
 
-  if(quizIndex>=quizWords.length){
-    area.innerHTML=`
-      <h3>🎉 Тест анҷом ёфт!</h3>
-      <p>Ҷавобҳои дуруст: ${quizScore} аз ${quizWords.length}</p>
-      <button onclick="startQuiz()">🔄 Бозӣ кардан</button>`;
-    return;
-  }
+  $("content").innerHTML =
+    '<div class="loading">⏳ Натиҷаҳо бор шуда истодаанд...</div>';
 
-  const current=quizWords[quizIndex];
-  const wrong=dictionary[currentLang]
-    .filter(w=>w[0]!==current[0])
-    .sort(()=>Math.random()-.5)
-    .slice(0,3);
+  try {
 
-  const options=[current,...wrong].sort(()=>Math.random()-.5);
+    const date = selectedDate();
 
-  area.innerHTML=`
-    <p class="small">Саволи ${quizIndex+1} аз ${quizWords.length}</p>
-    <div class="question">
-      <h2>${escapeHTML(current[0])}</h2>
-      <p>Тарҷумаи дурустро интихоб кун:</p>
-      <div id="options"></div>
-      <p id="feedback"></p>
-    </div>`;
+    const results = await Promise.allSettled(
+      leagues.map(league=>getLeague(league,date))
+    );
 
-  const optionsBox=document.getElementById("options");
+    let all = [];
 
-  options.forEach(option=>{
-    const button=document.createElement("button");
-    button.className="option";
-    button.textContent=option[1];
-    button.onclick=()=>{
-      if(button.disabled)return;
-      optionsBox.querySelectorAll("button").forEach(b=>b.disabled=true);
-
-      if(option[0]===current[0]){
-        button.classList.add("correct");
-        document.getElementById("feedback").textContent="✅ Офарин! Ҷавоби дуруст.";
-        quizScore++;
-        state.points[currentLang]=getPoints()+10;
-        state.correct[currentLang]=getCorrect()+1;
-      }else{
-        button.classList.add("wrong");
-        document.getElementById("feedback").textContent="❌ Ҷавоби дуруст: "+current[1];
-        optionsBox.querySelectorAll("button").forEach(b=>{
-          if(b.textContent===current[1])b.classList.add("correct");
-        });
+    results.forEach(result=>{
+      if(result.status==="fulfilled") {
+        all.push(...result.value);
       }
+    });
 
-      save();
-      updateAll();
+    const unique = new Map();
 
-      const next=document.createElement("button");
-      next.textContent="Саволи навбатӣ ➜";
-      next.style.marginTop="12px";
-      next.onclick=()=>{
-        quizIndex++;
-        showQuestion();
-      };
-      optionsBox.appendChild(next);
-    };
-    optionsBox.appendChild(button);
-  });
+    all.forEach(game=>{
+      unique.set(game.id,game);
+    });
+
+    games = [...unique.values()].sort(
+      (a,b)=>new Date(a.date)-new Date(b.date)
+    );
+
+    $("total").textContent = games.length;
+
+    $("liveTotal").textContent =
+      games.filter(g=>g.state==="in").length;
+
+    $("updated").textContent =
+      new Date().toLocaleTimeString("tg-TJ",{
+        hour:"2-digit",
+        minute:"2-digit"
+      });
+
+    if(!games.length) {
+      $("content").innerHTML =
+        '<div class="empty">Дар ин сана бозӣ ёфт нашуд ё манбаи маълумот муваққатан дастнорас аст.</div>';
+    } else {
+      render();
+    }
+
+  } catch(error) {
+
+    $("content").innerHTML =
+      '<div class="empty">Маълумот бор нашуд. Интернетро санҷ ва боз кӯшиш кун.</div>';
+
+  }
+
+  button.disabled = false;
 }
 
-function renderProgress(){
-  const learned=getLearned().length;
-  const percent=Math.min(100,learned/GOAL*100);
-  document.getElementById("progressLanguage").textContent=languages[currentLang];
-  document.getElementById("progressBar").style.width=percent+"%";
-  document.getElementById("progressText").textContent=learned+" / "+GOAL+" калима";
-  document.getElementById("progressLearned").textContent=learned;
-  document.getElementById("progressPoints").textContent=getPoints();
-  document.getElementById("progressQuiz").textContent=getCorrect();
+function escapeHTML(value) {
+  return String(value).replace(/[&<>"']/g,char=>({
+    "&":"&amp;",
+    "<":"&lt;",
+    ">":"&gt;",
+    '"':"&quot;",
+    "'":"&#39;"
+  })[char]);
 }
 
-function checkTeacher(){
-  const answer=document.getElementById("teacherAnswer").value.trim().toLowerCase();
-  const expected={
-    en:["i learn a language","i am learning a language"],
-    ru:["я изучаю язык","я учу язык"],
-    tj:["ман забон меомӯзам","ман забон меомузам"],
-    de:["ich lerne eine sprache"],
-    fr:["j'apprends une langue","je apprends une langue"],
-    es:["aprendo un idioma","estoy aprendiendo un idioma"]
-  };
+function teamLogo(url) {
 
-  const result=document.getElementById("teacherResult");
-  if(!answer){
-    result.textContent="Аввал ҷавобатро навис.";
+  if(!url) {
+    return '<div class="logo">⚽</div>';
+  }
+
+  return `<img src="${escapeHTML(url)}"
+    onerror="this.outerHTML='<div class=logo>⚽</div>'"
+    alt="">`;
+}
+
+function render() {
+
+  let list = [...games];
+
+  const query = $("search").value.toLowerCase().trim();
+
+  list = list.filter(g =>
+    (g.home+" "+g.away+" "+g.league)
+    .toLowerCase().includes(query)
+  );
+
+  if(activeTab==="live") {
+    list = list.filter(g=>g.state==="in");
+  }
+
+  if(activeTab==="upcoming") {
+    list = list.filter(g=>g.state==="pre");
+  }
+
+  if(activeTab==="finished") {
+    list = list.filter(g=>g.state==="post");
+  }
+
+  if(activeTab==="leagues") {
+
+    const names = [...new Set(list.map(g=>g.league))];
+
+    $("content").innerHTML = names.length
+      ? `<div class="matches">
+          ${names.map(name=>`
+            <div class="match">
+              🏆 <b>${escapeHTML(name)}</b>
+              <div style="color:var(--muted);margin-top:8px;font-size:12px">
+                ${list.filter(g=>g.league===name).length} бозӣ
+              </div>
+            </div>
+          `).join("")}
+        </div>`
+      : '<div class="empty">Лига ёфт нашуд.</div>';
+
     return;
   }
 
-  if(expected[currentLang].includes(answer)){
-    result.textContent="✅ Офарин! Ҷавоб дуруст аст.";
-    state.points[currentLang]=getPoints()+5;
-    save();
-    updateAll();
-  }else{
-    result.textContent="ℹ️ Ҷавоби намунавӣ: "+expected[currentLang][0];
+  if(!list.length) {
+    $("content").innerHTML =
+      '<div class="empty">Ҳоло бозии мувофиқ нест.</div>';
+    return;
   }
+
+  $("content").innerHTML = `
+    <div class="matches">
+
+      ${list.map(g=>`
+
+        <article class="match">
+
+          <div class="match-top">
+
+            <span>${escapeHTML(g.league)}</span>
+
+            <span class="status ${g.state==="in"?"live":""}">
+              ${g.state==="in"?"🔴 LIVE":
+                g.state==="post"?"АНҶОМ":"ПЕШИСТОДА"}
+            </span>
+
+          </div>
+
+          <div class="teams">
+
+            <div class="team">
+              ${teamLogo(g.homeLogo)}
+              ${escapeHTML(g.home)}
+            </div>
+
+            <div class="score">
+              ${escapeHTML(g.homeScore)}
+              :
+              ${escapeHTML(g.awayScore)}
+            </div>
+
+            <div class="team">
+              ${teamLogo(g.awayLogo)}
+              ${escapeHTML(g.away)}
+            </div>
+
+          </div>
+
+          <div class="bottom">
+
+            <span>
+              ${escapeHTML(g.detail)}
+            </span>
+
+            <span>
+              ${g.state==="in"?"LIVE":g.state==="post"?"Натиҷаи ниҳоӣ":"Дар пеш"}
+            </span>
+
+          </div>
+
+        </article>
+
+      `).join("")}
+
+    </div>
+  `;
 }
 
-function updateAll(){
-  const learned=getLearned().length;
-  const favorites=getFavorites().length;
-  const points=getPoints();
-  const percent=Math.min(100,learned/GOAL*100);
+$("nav").addEventListener("click",event=>{
 
-  document.getElementById("totalLearned").textContent=learned;
-  document.getElementById("points").textContent=points;
-  document.getElementById("favoritesCount").textContent=favorites;
-  document.getElementById("homeBar").style.width=percent+"%";
-  document.getElementById("homeProgress").textContent=learned+" / "+GOAL+" калима";
-  renderProgress();
-}
+  const button = event.target.closest("button[data-tab]");
 
-function init(){
-  updateAll();
-  renderWords();
-}
+  if(!button) return;
 
-init();
+  activeTab = button.dataset.tab;
+
+  document.querySelectorAll("nav button").forEach(b=>{
+    b.classList.toggle("active",b===button);
+  });
+
+  const titles = {
+    all:"Ҳамаи бозиҳо",
+    live:"Бозиҳои LIVE",
+    upcoming:"Бозиҳои пешистода",
+    finished:"Бозиҳои анҷомёфта",
+    leagues:"Лигаҳо"
+  };
+
+  $("heading").textContent = titles[activeTab];
+
+  render();
+
+});
+
+$("search").addEventListener("input",render);
+
+$("date").addEventListener("change",loadGames);
+
+$("refresh").addEventListener("click",loadGames);
+
+// Боркунии аввал
+loadGames();
+
+// Навсозии автоматӣ ҳар 60 сония
+setInterval(loadGames,60000);
+
 </script>
 
 </body>
